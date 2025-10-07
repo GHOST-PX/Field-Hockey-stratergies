@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .routers import data, surface
+from .routers import data, surface, predict
 
 app = FastAPI(title="Field Hockey Predictive Strategies")
 
@@ -15,6 +15,7 @@ app.add_middleware(
 
 app.include_router(data.router, prefix="/api/v1/data", tags=["data"])
 app.include_router(surface.router, prefix="/api/v1/surface", tags=["surface"])
+app.include_router(predict.router, prefix="/api/v1/predict", tags=["predict"])
 
 @app.get("/")
 async def root():
