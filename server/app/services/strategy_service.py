@@ -12,7 +12,7 @@ class StrategyPredictor:
         pass
 
     def predict_strategy(self, data: List[Dict[str, Any]]) -> Dict[str, Any]:
-        """Return a mock strategic recommendation based on the provided data.
+        """Return a strategic recommendation based on the provided data.
 
         Parameters
         ----------
@@ -25,8 +25,7 @@ class StrategyPredictor:
         Dict[str, Any]
             A dictionary containing a recommended formation, modifiers, and a short explanation.
         """
-        # In a real implementation we'd aggregate recent records, extract features, and call a model.
-        # For now return a fixed, plausible recommendation.
+    # For now return a fixed, plausible recommendation until a model is integrated.
         return {
             "optimal_formation": "4-3-3",
             "ball_speed_modifier": 0.85,

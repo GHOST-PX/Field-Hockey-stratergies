@@ -5,12 +5,14 @@ export default function StrategyDisplay(): React.ReactElement {
   const [data, setData] = useState<StrategyData | null>(null);
   const [loading, setLoading] = useState(false);
 
+  const [error, setError] = useState<string | null>(null);
+
   useEffect(() => {
     let mounted = true;
     setLoading(true);
     getPrediction()
       .then((d) => mounted && setData(d))
-      .catch(() => mounted && setData(null))
+      .catch((err: Error) => mounted && setError(err.message))
       .finally(() => mounted && setLoading(false));
     return () => {
       mounted = false;
@@ -18,6 +20,14 @@ export default function StrategyDisplay(): React.ReactElement {
   }, []);
 
   if (loading) return <div className="p-4">Loading prediction...</div>;
+  if (error)
+    return (
+      <div className="p-4 max-w-3xl mx-auto">
+        <div className="p-4 bg-red-50 border border-red-200 text-red-800 rounded">
+          <strong>Prediction Unavailable:</strong> Cannot reach backend
+        </div>
+      </div>
+    );
   if (!data) return <div className="p-4">No prediction available</div>;
 
   return (
