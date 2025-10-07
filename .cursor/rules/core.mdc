@@ -1,0 +1,12 @@
+# Core Project Rules for Field Hockey Predictive Strategies
+
+## Coding Standard
+- TypeScript must always use strict mode.
+- All Python code must use explicit type hints.
+- All React components must be functional components using hooks.
+
+## Data Flow
+- Backend logic must be separated into a `service` layer and an `API router` layer.
+
+## Commit Style
+- All Git commits must use Conventional Commits (e.g., `feat:`, `fix:`, `chore:`).
